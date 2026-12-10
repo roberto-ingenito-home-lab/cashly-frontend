@@ -1,8 +1,25 @@
-<div class="summary">
-  <span class="summary-label">Saldo a fine periodo</span>
-  <span class="summary-value" [class.negative]="finalBalance() < 0">
-    {{ formatCurrency(finalBalance()) }}
-  </span>
+<div class="header-row">
+  <div class="summary">
+    <span class="summary-label">Saldo a fine periodo</span>
+    <span class="summary-value" [class.negative]="finalBalance() < 0">
+      {{ formatCurrency(finalBalance()) }}
+    </span>
+  </div>
+
+  @if (hasMultiplePoints()) {
+    <div class="range-pills" role="group" aria-label="Intervallo iniziale">
+      @for (preset of rangePresets; track preset.id) {
+        <button
+          type="button"
+          class="range-pill"
+          [class.active]="activePreset() === preset.id"
+          (click)="selectPreset(preset.id)"
+        >
+          {{ preset.label }}
+        </button>
+      }
+    </div>
+  }
 </div>
 
 <div class="chart-wrapper">
@@ -21,3 +38,19 @@
     [tooltip]="tooltip()"
   />
 </div>
+
+@if (hasMultiplePoints()) {
+  <div class="brush-wrapper">
+    <apx-chart
+      [chart]="brushChart()"
+      [series]="series()"
+      [colors]="chartColors()"
+      [stroke]="{ curve: 'straight', width: 1.5 }"
+      [fill]="fill()"
+      [dataLabels]="dataLabels"
+      [xaxis]="brushXaxis()"
+      [yaxis]="brushYaxis"
+      [grid]="brushGrid()"
+    />
+  </div>
+}
