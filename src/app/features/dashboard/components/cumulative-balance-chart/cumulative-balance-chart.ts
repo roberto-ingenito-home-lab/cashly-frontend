@@ -176,7 +176,6 @@ export class CumulativeBalanceChart {
     return value.toLocaleString('it-IT', {
       style: 'currency',
       currency: this.currency(),
-      maximumFractionDigits: 0,
     });
   }
 }
