@@ -114,7 +114,7 @@ export class CumulativeBalanceChart {
     width: '100%',
     fontFamily: 'inherit',
     background: 'transparent',
-    toolbar: { autoSelected: 'pan', show: false },
+    toolbar: { show: false, tools: { pan: false, selection: false, zoom: false } },
     zoom: {
       enabled: true,
       type: 'x',
