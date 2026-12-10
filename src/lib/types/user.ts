@@ -4,6 +4,7 @@ export interface User {
   password: string;
   createdAt: string;
   currency: string;
+  currentMonthBudget?: number | null;
 }
 
 export type UserCreateDto = Pick<User, 'email' | 'password'>;

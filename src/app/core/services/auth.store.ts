@@ -56,6 +56,13 @@ export class AuthStore {
     this.setState({ ...currentState, refreshToken: newToken });
   }
 
+  updateUser(user: Omit<User, 'password'>) {
+    const currentState = this.state();
+    if (!currentState) return;
+
+    this.setState({ ...currentState, user: { ...currentState.user, ...user } });
+  }
+
   private setState(newState: AuthState) {
     localStorage.setItem('auth_state', JSON.stringify(newState));
     this.state.set(newState);

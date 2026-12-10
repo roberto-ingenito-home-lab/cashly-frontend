@@ -26,6 +26,9 @@ import { SubscriptionsStore } from '../../core/services/subscriptions.store';
 import { InvestmentsStore } from '../../core/services/investments.store';
 import { Icon } from '../../shared/components/icon/icon';
 import { ChangePasswordDialog } from './components/change-password-dialog/change-password-dialog';
+import { MonthlyBudgetDialog } from '../../shared/components/monthly-budget-dialog/monthly-budget-dialog';
+import { ApiClient } from '../../../lib/api/client';
+import { User } from '../../../lib/types/user';
 import { SwUpdate } from '@angular/service-worker';
 import { toast } from 'ngx-sonner';
 
@@ -54,6 +57,7 @@ export class Layout implements OnInit {
   private subscriptionsStore = inject(SubscriptionsStore);
   private investmentsStore = inject(InvestmentsStore);
   private dialog = inject(MatDialog);
+  private client = inject(ApiClient);
   protected themeService = inject(ThemeService);
   private updates = inject(SwUpdate);
 
@@ -75,13 +79,30 @@ export class Layout implements OnInit {
       this.transactionsStore.init(),
       this.subscriptionsStore.init(),
       this.investmentsStore.init(),
+      this.refreshUserProfile(),
     ]);
 
     this.isLoading.set(false);
   }
 
+  private async refreshUserProfile(): Promise<void> {
+    try {
+      const user = await this.client.get<Omit<User, 'password'>>('/Users/me');
+      this.auth.updateUser(user);
+    } catch {
+      // Keep cached user state if profile refresh fails
+    }
+  }
+
   toggleTheme() {
     this.themeService.toggle();
+  }
+
+  openMonthlyBudgetDialog() {
+    this.dialog.open(MonthlyBudgetDialog, {
+      width: '420px',
+      maxWidth: '95vw',
+    });
   }
 
   openChangePasswordDialog() {

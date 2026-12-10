@@ -1,8 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 import { ApiClient } from './client';
+import { Transaction } from '../types/transaction';
 
 export interface DashboardSummary {
   firstTransactionDate: string | null;
+  monthlyBudget: number | null;
+  budgetSpent: number;
   cumulativeBalance: { x: number; y: number }[];
   expenseDistribution: { categoryId: number | null; amount: number }[];
   dailyTrends: { timestamp: number; incomes: number; expenses: number }[];
@@ -24,5 +27,9 @@ export class DashboardApi {
 
   getCategoryBreakdown(filter: string): Promise<CategoryExpense[]> {
     return this.client.get<CategoryExpense[]>(`/Dashboard/category-breakdown?filter=${filter}`);
+  }
+
+  getBudgetTransactions(year: number, month: number): Promise<Transaction[]> {
+    return this.client.get<Transaction[]>(`/Dashboard/budget-transactions?year=${year}&month=${month}`);
   }
 }

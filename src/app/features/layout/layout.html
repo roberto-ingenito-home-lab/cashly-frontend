@@ -50,6 +50,11 @@
             <span>Categorie</span>
           </a>
 
+          <button mat-menu-item type="button" (click)="openMonthlyBudgetDialog()">
+            <app-icon>track_changes</app-icon>
+            <span>Budget mensile</span>
+          </button>
+
           <button mat-menu-item type="button" (click)="toggleTheme()">
             <app-icon>{{ isDark() ? 'light_mode' : 'dark_mode' }}</app-icon>
             <span>{{ isDark() ? 'Tema chiaro' : 'Tema scuro' }}</span>

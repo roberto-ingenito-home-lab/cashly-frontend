@@ -132,6 +132,16 @@
   </div>
 </div>
 
+<app-monthly-budget-card
+  [compact]="true"
+  [spent]="currentMonthExpense()"
+  [budget]="monthlyBudget()"
+  [currency]="userCurrency()"
+  [subtitle]="currentMonthLabel"
+  (editBudget)="openMonthlyBudgetDialog()"
+  (viewHistory)="openBudgetHistoryDialog()"
+/>
+
 <main>
   <div class="pagination-container">
     <div class="paginator-info">

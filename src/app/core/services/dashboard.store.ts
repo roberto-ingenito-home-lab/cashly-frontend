@@ -1,5 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { DashboardApi, DashboardSummary, CategoryExpense } from '../../../lib/api/dashboard';
+import { Transaction } from '../../../lib/types/transaction';
 
 @Injectable({ providedIn: 'root' })
 export class DashboardStore {
@@ -15,5 +16,9 @@ export class DashboardStore {
 
   async getCategoryBreakdown(filter: string): Promise<CategoryExpense[]> {
     return this.api.getCategoryBreakdown(filter);
+  }
+
+  async getBudgetTransactions(year: number, month: number): Promise<Transaction[]> {
+    return this.api.getBudgetTransactions(year, month);
   }
 }

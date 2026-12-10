@@ -10,10 +10,16 @@ import {
   TransactionDialog,
   TransactionDialogData,
 } from './components/transaction-dialog/transaction-dialog';
+import { MonthlyBudgetCard } from '../../shared/components/monthly-budget-card/monthly-budget-card';
+import { MonthlyBudgetDialog } from '../../shared/components/monthly-budget-dialog/monthly-budget-dialog';
+import {
+  BudgetTransactionsDialog,
+  BudgetTransactionsDialogData,
+} from '../../shared/components/budget-transactions-dialog/budget-transactions-dialog';
 
 @Component({
   selector: 'app-transactions',
-  imports: [Button, TransactionCard, Icon],
+  imports: [Button, TransactionCard, Icon, MonthlyBudgetCard],
   templateUrl: './transactions.html',
   styleUrl: './transactions.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,7 +29,19 @@ export class Transactions {
   authStore = inject(AuthStore);
   private dialog = inject(MatDialog);
 
-  userCurrency = computed(() => this.authStore.state()?.user.currency ?? 'EUR');
+  userCurrency = computed(() => this.authStore.state()?.user.currency || 'EUR');
+  monthlyBudget = computed(() => {
+    const authUser = this.authStore.state()?.user;
+    if (authUser && authUser.currentMonthBudget !== undefined) {
+      return authUser.currentMonthBudget;
+    }
+    return this.transactionsStore.state()?.currentMonthBudget ?? null;
+  });
+  currentMonthExpense = computed(() => this.transactionsStore.state()?.currentMonthExpense ?? 0);
+  currentMonthLabel = new Intl.DateTimeFormat('it-IT', {
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
 
   filters = signal<TransactionFilters>({
     type: null,
@@ -140,5 +158,29 @@ export class Transactions {
       width: '480px',
       maxWidth: '95vw',
     });
+  }
+
+  openMonthlyBudgetDialog() {
+    this.dialog.open(MonthlyBudgetDialog, {
+      width: '420px',
+      maxWidth: '95vw',
+    });
+  }
+
+  openBudgetHistoryDialog() {
+    const now = new Date();
+    this.dialog.open<BudgetTransactionsDialog, BudgetTransactionsDialogData>(
+      BudgetTransactionsDialog,
+      {
+        data: {
+          year: now.getFullYear(),
+          month: now.getMonth(),
+          subtitle: this.currentMonthLabel,
+          totalSpent: this.currentMonthExpense(),
+        },
+        width: '520px',
+        maxWidth: '95vw',
+      },
+    );
   }
 }

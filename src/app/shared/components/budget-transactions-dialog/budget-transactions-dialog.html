@@ -1,0 +1,73 @@
+<h2 mat-dialog-title class="dialog-header">
+  <div class="header-badge">
+    <app-icon [weight]="600">history</app-icon>
+  </div>
+  <div class="header-titles">
+    <span class="title-text">Spese nel budget</span>
+    <span class="sub-label">
+      {{ data.subtitle }} · {{ formatCurrency(data.totalSpent) }}
+      @if (!loading() && !error()) {
+        · {{ transactions().length }} {{ transactions().length === 1 ? 'spesa' : 'spese' }}
+      }
+    </span>
+  </div>
+  <button type="button" class="close-btn" aria-label="Chiudi" (click)="close()">
+    <app-icon>close</app-icon>
+  </button>
+</h2>
+
+<mat-dialog-content>
+  <div class="tx-scroll-area">
+    @if (loading()) {
+      <div class="loading-state">
+        <mat-spinner diameter="36" />
+      </div>
+    } @else if (error(); as err) {
+      <div class="empty-state">
+        <p class="empty-title">{{ err }}</p>
+      </div>
+    } @else if (transactions().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">
+          <app-icon [size]="32">receipt_long</app-icon>
+        </div>
+        <p class="empty-title">Nessuna spesa conteggiata</p>
+        <p class="empty-text">
+          Non ci sono spese incluse nel budget per {{ data.subtitle }}.
+        </p>
+      </div>
+    } @else {
+      <ul class="tx-list">
+        @for (tx of transactions(); track tx.transactionId) {
+          @let cat = getCategoryInfo(tx.categoryId);
+          <li class="tx-item">
+            <div
+              class="tx-icon"
+              [style.backgroundColor]="cat.color + '22'"
+              [style.color]="cat.color"
+            >
+              <app-icon [weight]="600" [size]="20">{{ cat.icon }}</app-icon>
+            </div>
+
+            <div class="tx-details">
+              <span class="tx-category">{{ cat.name }}</span>
+              <span class="tx-date">
+                <app-icon [size]="14">calendar_today</app-icon>
+                {{ formatDate(tx.transactionDate) }}
+              </span>
+              @if (tx.description) {
+                <span class="tx-note" [title]="tx.description">{{ tx.description }}</span>
+              }
+            </div>
+
+            <span class="tx-amount">-{{ formatCurrency(tx.amount) }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  <app-button variant="secondary" (clicked)="close()">Chiudi</app-button>
+</mat-dialog-actions>

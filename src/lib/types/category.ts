@@ -4,6 +4,7 @@ export interface Category {
   iconName?: string;
   colorHex?: string;
   isHidden?: boolean;
+  excludeFromBudget?: boolean;
   userId: number;
 }
 

@@ -9,6 +9,9 @@
     </div>
     <div class="details">
       <p class="name">{{ category().categoryName }}</p>
+      @if (category().excludeFromBudget) {
+        <p class="meta">Esclusa dal budget</p>
+      }
     </div>
   </div>
 

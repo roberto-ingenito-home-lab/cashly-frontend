@@ -19,6 +19,8 @@ export interface PaginatedTransactions {
   totalCount: number;
   totalIncome: number;
   totalExpense: number;
+  currentMonthExpense?: number;
+  currentMonthBudget?: number | null;
   totalTransfers: number;
   balance: number;
   liquidBalance?: number;

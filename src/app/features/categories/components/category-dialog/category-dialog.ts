@@ -7,6 +7,7 @@ import {
   MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { Category } from '../../../../../lib/types/category';
 import { CategoriesStore } from '../../../../core/services/categories.store';
 import { Button } from '../../../../shared/components/button/button';
@@ -77,6 +78,7 @@ const COLOR_OPTIONS = [
     MatDialogTitle,
     MatDialogContent,
     MatDialogActions,
+    MatCheckboxModule,
     Button,
     Icon,
     Input,
@@ -104,6 +106,9 @@ export class CategoryDialog {
     categoryName: new FormControl<string>(this.data.category?.categoryName ?? '', {
       nonNullable: true,
       validators: [Validators.required, Validators.maxLength(100)],
+    }),
+    excludeFromBudget: new FormControl<boolean>(this.data.category?.excludeFromBudget ?? false, {
+      nonNullable: true,
     }),
   });
 
@@ -139,6 +144,7 @@ export class CategoryDialog {
       iconName: this.selectedIcon(),
       colorHex: this.selectedColor(),
       isHidden: this.data.category?.isHidden ?? false,
+      excludeFromBudget: value.excludeFromBudget,
     };
 
     try {

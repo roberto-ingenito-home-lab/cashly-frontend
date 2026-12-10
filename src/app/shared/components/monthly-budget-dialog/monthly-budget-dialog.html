@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>Budget mensile</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="budget-form" (ngSubmit)="submit()">
+    <p class="budget-description">
+      Imposta il limite massimo di spesa che vuoi rispettare ogni mese ({{ userCurrency() }}).
+    </p>
+
+    <app-input
+      label="Importo massimo mensile"
+      type="number"
+      placeholder="Es. 1200"
+      formControlName="monthlyBudget"
+      [hasError]="form.controls.monthlyBudget.touched && form.controls.monthlyBudget.invalid"
+    >
+      @if (form.controls.monthlyBudget.touched && form.controls.monthlyBudget.errors) {
+        @if (form.controls.monthlyBudget.errors['required']) {
+          Inserisci un importo per il budget mensile.
+        } @else if (form.controls.monthlyBudget.errors['min']) {
+          L'importo deve essere maggiore di zero.
+        }
+      }
+    </app-input>
+
+    @if (error(); as err) {
+      <p class="error-text" role="alert">{{ err }}</p>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  @if (currentBudget() !== null) {
+    <app-button
+      variant="outlined"
+      class="remove-btn"
+      (clicked)="removeBudget()"
+      [disabled]="submitting()"
+    >
+      Rimuovi
+    </app-button>
+  }
+
+  <div class="right-actions">
+    <app-button variant="secondary" (clicked)="cancel()" [disabled]="submitting()">
+      Annulla
+    </app-button>
+    <app-button variant="primary" (clicked)="submit()" [disabled]="submitting()">
+      {{ submitting() ? 'Salvataggio...' : 'Salva' }}
+    </app-button>
+  </div>
+</mat-dialog-actions>

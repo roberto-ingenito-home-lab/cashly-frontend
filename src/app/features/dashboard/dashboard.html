@@ -6,6 +6,22 @@
 </header>
 
 <div class="chart-grid">
+  <app-monthly-budget-card
+    class="chart-budget"
+    [spent]="monthlySpent()"
+    [budget]="monthlyBudget()"
+    [currency]="userCurrency()"
+    [subtitle]="monthSubtitle()"
+    [showNav]="true"
+    [canGoBack]="canGoBackMonth()"
+    [canGoForward]="canGoForwardMonth()"
+    [canEdit]="isCurrentMonth()"
+    (back)="goBackMonth()"
+    (forward)="goForwardMonth()"
+    (editBudget)="openMonthlyBudgetDialog()"
+    (viewHistory)="openBudgetHistoryDialog()"
+  />
+
   <app-chart-card
     class="chart-distribution"
     title="Distribuzione spese"

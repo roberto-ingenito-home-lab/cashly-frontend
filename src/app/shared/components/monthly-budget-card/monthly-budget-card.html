@@ -1,0 +1,102 @@
+<header>
+  <div class="title">
+    <div class="title-row">
+      <h2>Budget mensile</h2>
+      @if (subtitle()) {
+        <span class="subtitle">{{ subtitle() }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="actions">
+    @if (showNav()) {
+      <button
+        type="button"
+        class="icon-btn"
+        [disabled]="!canGoBack()"
+        aria-label="Periodo precedente"
+        (click)="back.emit()"
+      >
+        <app-icon [size]="20" [weight]="500">chevron_left</app-icon>
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        [disabled]="!canGoForward()"
+        aria-label="Periodo successivo"
+        (click)="forward.emit()"
+      >
+        <app-icon [size]="20" [weight]="500">chevron_right</app-icon>
+      </button>
+    }
+
+    <button
+      type="button"
+      class="icon-btn"
+      aria-label="Cronologia spese nel budget"
+      title="Spese conteggiate"
+      (click)="viewHistory.emit()"
+    >
+      <app-icon [size]="18" [weight]="500">history</app-icon>
+    </button>
+
+    @if (budget() !== null && canEdit()) {
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="Modifica budget mensile"
+        (click)="editBudget.emit()"
+      >
+        <app-icon [size]="18" [weight]="500">edit</app-icon>
+      </button>
+    }
+  </div>
+</header>
+
+@if (budget(); as b) {
+  <div class="budget-body">
+    <div class="amounts-row">
+      <div class="spent-group">
+        <span class="spent-value">{{ formatCurrency(spent()) }}</span>
+        <span class="budget-limit">su {{ formatCurrency(b) }}</span>
+      </div>
+
+      <span class="status-badge" [class]="'status-badge--' + status()">
+        @if (remaining() >= 0) {
+          Restano {{ formatCurrency(remaining()) }}
+        } @else {
+          Sforato di {{ formatCurrency(-remaining()) }}
+        }
+      </span>
+    </div>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      [attr.aria-valuenow]="percentage().toFixed(0)"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div
+        class="progress-fill"
+        [class]="'progress-fill--' + status()"
+        [style.width.%]="barWidth()"
+      ></div>
+    </div>
+
+    <div class="meta-row">
+      <span class="percentage-label">{{ percentage().toFixed(0) }}% utilizzato</span>
+    </div>
+  </div>
+} @else {
+  <div class="empty-budget">
+    @if (canEdit()) {
+      <p>Nessun limite di spesa impostato per il mese.</p>
+      <app-button variant="secondary" icon="track_changes" (clicked)="editBudget.emit()">
+        Imposta budget
+      </app-button>
+    } @else {
+      <p>Nessun budget impostato per questo mese.</p>
+    }
+  </div>
+}
